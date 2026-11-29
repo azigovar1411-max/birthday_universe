@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Маленькая вселенная, созданная в честь одного особенного человека.">
+  <title>Твоя маленькая вселенная</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="storm-flash" id="stormFlash" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="В начало">
+      <span class="brand-star">✦</span>
+      <span>наша вселенная</span>
+    </a>
+    <div class="top-actions">
+      <button class="music-button" id="musicToggle" type="button" aria-label="Включить музыку">
+        <span class="music-icon">♫</span>
+        <span id="musicLabel">Включить музыку</span>
+      </button>
+      <span class="sound-bars" id="soundBars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+  </header>
+
+  <nav class="side-nav" aria-label="Навигация по сайту">
+    <a href="#home" class="nav-dot active" aria-label="Начало"><span>01</span></a>
+    <a href="#letter" class="nav-dot" aria-label="Письмо"><span>02</span></a>
+    <a href="#bouquet" class="nav-dot" aria-label="Букет"><span>03</span></a>
+    <a href="#memories" class="nav-dot" aria-label="Воспоминания"><span>04</span></a>
+    <a href="#constellation" class="nav-dot" aria-label="Созвездие"><span>05</span></a>
+    <a href="#wish" class="nav-dot" aria-label="Желание"><span>06</span></a>
+  </nav>
+
+  <main>
+    <section class="scene hero" id="home">
+      <div class="moon" aria-hidden="true"><span></span></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> сегодня особенный день</p>
+        <h1>Целая вселенная<br><em>для одного человека</em></h1>
+        <p class="hero-subtitle">Некоторые люди делают мир немного светлее. Эта маленькая история — об одном из них.</p>
+        <a class="primary-link" href="#letter">Войти в эту историю <span>↘</span></a>
+      </div>
+      <div class="hero-bottom">
+        <span>ЛИСТАЙ МЕДЛЕННО</span>
+        <div class="scroll-line"></div>
+        <span>01 / 06</span>
+      </div>
+      <div class="orbit orbit-one" aria-hidden="true"></div>
+      <div class="orbit orbit-two" aria-hidden="true"></div>
+      <span class="floating-star star-a">✦</span>
+      <span class="floating-star star-b">·</span>
+      <span class="floating-star star-c">✧</span>
+    </section>
+
+    <section class="scene letter-scene" id="letter">
+      <div class="section-kicker reveal">02 <span>— несколько слов</span></div>
+      <div class="letter-layout">
+        <div class="letter-intro reveal">
+          <p class="eyebrow">не торопись</p>
+          <h2>Есть кое-что,<br><em>что я хочу сказать.</em></h2>
+          <p class="muted">За пределами повседневных разговоров иногда остаются слова, которым хочется выделить отдельное место.</p>
+          <div class="tiny-rule"></div>
+          <p class="small-note">Открой письмо. Оно только для тебя.</p>
+        </div>
+        <button class="envelope-wrap reveal" id="openLetter" type="button" aria-label="Открыть письмо">
+          <span class="envelope-glow"></span>
+          <span class="envelope">
+            <span class="envelope-back"></span>
+            <span class="letter-paper">
+              <span class="paper-lines"></span>
+              <span class="paper-seal">✦</span>
+            </span>
+            <span class="envelope-front"></span>
+            <span class="envelope-flap"></span>
+          </span>
+          <span class="envelope-caption" id="envelopeCaption">нажми, чтобы открыть</span>
+        </button>
+      </div>
+      <div class="letter-modal" id="letterModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-letter></div>
+        <article class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+          <button class="modal-close" type="button" data-close-letter aria-label="Закрыть">×</button>
+          <p class="eyebrow">от меня — тебе</p>
+          <h3 id="letterTitle">Моё письмо</h3>
+          <div class="letter-content">
+            <!-- ВСТАВЬ СЮДА СВОЁ ЛИЧНОЕ ПОЗДРАВЛЕНИЕ -->
+            <p>[Здесь будет твоё поздравление. Замени этот текст своим письмом.]</p>
+            <p>[Можешь добавить второй абзац, воспоминание или пожелание.]</p>
+          </div>
+          <p class="letter-signature">с теплом, <span>[твоё имя / подпись]</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene bouquet-scene" id="bouquet">
+      <div class="section-kicker reveal">03 <span>— маленький букет</span></div>
+      <div class="center-heading reveal">
+        <p class="eyebrow">пять маленьких причин</p>
+        <h2>Я люблю тебя <em>за…</em></h2>
+        <p class="muted">Каждый цветок хранит одну фотографию и одну причину. Нажми на любой.</p>
+      </div>
+      <div class="bouquet-stage reveal">
+        <div class="bouquet-orbit" aria-hidden="true"></div>
+        <div class="bouquet">
+          <button class="flower flower-1" data-flower="0" type="button" aria-label="Открыть первый цветок"><span class="petals"><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="stem"></span></button>
+          <button class="flower flower-2" data-flower="1" type="button" aria-label="Открыть второй цветок"><span class="petals"><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="stem"></span></button>
+          <button class="flower flower-3" data-flower="2" type="button" aria-label="Открыть третий цветок"><span class="petals"><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="stem"></span></button>
+          <button class="flower flower-4" data-flower="3" type="button" aria-label="Открыть четвёртый цветок"><span class="petals"><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="stem"></span></button>
+          <button class="flower flower-5" data-flower="4" type="button" aria-label="Открыть пятый цветок"><span class="petals"><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="stem"></span></button>
+          <div class="bouquet-wrap"></div>
+        </div>
+        <p class="bouquet-hint">прикоснись к цветку <span>✦</span></p>
+      </div>
+      <div class="reason-modal" id="reasonModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-reason></div>
+        <article class="reason-card" role="dialog" aria-modal="true" aria-labelledby="reasonTitle">
+          <button class="modal-close" type="button" data-close-reason aria-label="Закрыть">×</button>
+          <div class="reason-image-wrap"><img id="reasonImage" src="images/bouquet/reason-1.svg" alt="Фотография из воспоминания"></div>
+          <div class="reason-copy">
+            <p class="eyebrow">одна из тысячи причин</p>
+            <h3 id="reasonTitle">Я люблю тебя за…</h3>
+            <p id="reasonText">[Напиши здесь свою причину.]</p>
+            <span class="reason-number" id="reasonNumber">01 / 05</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene memories-scene" id="memories">
+      <div class="section-kicker reveal">04 <span>— то, что хочется сохранить</span></div>
+      <div class="memories-heading reveal">
+        <div>
+          <p class="eyebrow">маленький архив счастья</p>
+          <h2>Моменты,<br><em>которые остаются.</em></h2>
+        </div>
+        <p class="muted memories-note">Фотографии, видео и случайные секунды, которые почему-то становятся важными.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <button class="gallery-item gallery-large" data-gallery="0" type="button"><img src="images/gallery/photo-1.svg" alt="Воспоминание 1"><span class="gallery-label">момент № 01</span></button>
+        <button class="gallery-item" data-gallery="1" type="button"><img src="images/gallery/photo-2.svg" alt="Воспоминание 2"><span class="gallery-label">момент № 02</span></button>
+        <button class="gallery-item" data-gallery="2" type="button"><img src="images/gallery/photo-3.svg" alt="Воспоминание 3"><span class="gallery-label">момент № 03</span></button>
+        <button class="gallery-item gallery-wide" data-gallery="3" type="button"><img src="images/gallery/photo-4.svg" alt="Воспоминание 4"><span class="gallery-label">момент № 04</span></button>
+      </div>
+      <div class="video-row reveal">
+        <div class="video-heading"><span class="video-symbol">▶</span><div><strong>Движущиеся воспоминания</strong><small>Добавь сюда ваши видео</small></div></div>
+        <div class="video-slots">
+          <video controls playsinline preload="metadata" poster="images/gallery/video-poster.svg"><source src="videos/video-1.mp4" type="video/mp4">Твой браузер не поддерживает видео.</video>
+          <video controls playsinline preload="metadata" poster="images/gallery/video-poster.svg"><source src="videos/video-2.mp4" type="video/mp4">Твой браузер не поддерживает видео.</video>
+        </div>
+      </div>
+      <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="modal-backdrop" data-close-lightbox></div>
+        <button class="lightbox-close" type="button" data-close-lightbox aria-label="Закрыть">×</button>
+        <img id="lightboxImage" src="" alt="Увеличенная фотография">
+      </div>
+    </section>
+
+    <section class="scene constellation-scene" id="constellation">
+      <div class="section-kicker reveal">05 <span>— наша маленькая вселенная</span></div>
+      <div class="constellation-layout">
+        <div class="constellation-copy reveal">
+          <p class="eyebrow">звёзды тоже умеют хранить секреты</p>
+          <h2>У каждого есть<br><em>своё созвездие.</em></h2>
+          <p class="muted">Некоторые вещи понятны только нам. Некоторые шутки не нуждаются в объяснении. А некоторые люди становятся целой отдельной галактикой.</p>
+          <p class="constellation-instruction">Нажми на звёзды. Каждая хранит маленькую отсылку.</p>
+        </div>
+        <div class="star-map reveal" id="starMap" aria-label="Интерактивная карта созвездия">
+          <svg class="constellation-lines" viewBox="0 0 500 420" aria-hidden="true">
+            <path d="M80 110 L180 70 L270 145 L390 90 L350 230 L240 300 L120 260 L80 110" />
+            <path d="M180 70 L240 300 M270 145 L350 230" />
+          </svg>
+          <button class="constellation-star s1" data-star="0" aria-label="Звезда один">✦</button>
+          <button class="constellation-star s2" data-star="1" aria-label="Звезда два">✦</button>
+          <button class="constellation-star s3" data-star="2" aria-label="Звезда три">✦</button>
+          <button class="constellation-star s4" data-star="3" aria-label="Звезда четыре">✦</button>
+          <button class="constellation-star s5" data-star="4" aria-label="Звезда пять">✦</button>
+          <button class="constellation-star s6" data-star="5" aria-label="Звезда шесть">✦</button>
+          <span class="star-map-caption">THE LITTLE BIG UNIVERSE</span>
+        </div>
+      </div>
+      <div class="star-message" id="starMessage" aria-live="polite">Выбери звезду, чтобы открыть секрет.</div>
+    </section>
+
+    <section class="scene wish-scene" id="wish">
+      <div class="wish-moon" aria-hidden="true"></div>
+      <div class="wish-content reveal">
+        <p class="eyebrow">06 — и напоследок</p>
+        <h2>Пусть у тебя будет<br><em>ещё тысяча поводов</em><br>быть счастливым.</h2>
+        <p class="muted">Загадай желание. На этот раз пусть небо услышит.</p>
+        <button class="wish-button" id="wishButton" type="button"><span>Загадать желание</span><i>✦</i></button>
+        <p class="wish-after" id="wishAfter">Пусть сбудется. Даже то, о чём ты пока никому не рассказал.</p>
+      </div>
+      <div class="wish-footer"><span>СОЗДАНО С ЛЮБОВЬЮ</span><span>∞</span><span>ДЛЯ ТЕБЯ</span></div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
